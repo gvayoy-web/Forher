@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>19th Life | The Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Montserrat:wght@200;400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-deep: #050505;
+            --gold: #bf9b30;
+            --gold-light: #fceabb;
+            --text-gray: #8a8a8a;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body, html {
+            width: 100%; height: 100%;
+            overflow: hidden;
+            background-color: var(--bg-deep);
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* --- FONDO ANIMADO (Nebulosa) --- */
+        .ambient-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, rgba(191, 155, 48, 0.08), transparent 60%);
+            z-index: 0;
+            animation: breathe 8s infinite ease-in-out;
+        }
+
+        /* --- PANTALLA DE INICIO (Overlay) --- */
+        #start-overlay {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+            transition: opacity 1.5s ease-in-out, visibility 1.5s;
+        }
+
+        .title-intro {
+            font-family: 'Cinzel', serif;
+            color: var(--gold);
+            font-size: 1.5rem;
+            letter-spacing: 0.5em;
+            margin-bottom: 40px;
+            opacity: 0.8;
+            text-transform: uppercase;
+        }
+
+        /* Disco giratorio (Visualizador de música) */
+        .vinyl-circle {
+            width: 120px;
+            height: 120px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .vinyl-circle::before {
+            content: '';
+            position: absolute;
+            width: 100%; height: 100%;
+            border-radius: 50%;
+            border-top: 1px solid var(--gold);
+            animation: spin 4s linear infinite;
+        }
+
+        .play-btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold-light);
+            padding: 18px 50px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            text-transform: uppercase;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .play-btn:hover {
+            background: rgba(191, 155, 48, 0.1);
+            box-shadow: 0 0 30px rgba(191, 155, 48, 0.3);
+            letter-spacing: 6px;
+        }
+
+        .headphones-hint {
+            margin-top: 30px;
+            font-size: 0.7rem;
+            color: var(--text-gray);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            opacity: 0.6;
+        }
+
+        /* --- FRAME DEL CONTENIDO --- */
+        #main-frame {
+            position: relative;
+            width: 100%; height: 100%;
+            border: none;
+            z-index: 10;
+            opacity: 0; /* Empieza invisible */
+            transition: opacity 2s ease;
+        }
+
+        /* --- ANIMACIONES --- */
+        @keyframes breathe {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .fade-out {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-bg"></div>
+
+    <audio id="bg-music" loop>
+        <source src="12.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-overlay">
+        <div class="vinyl-circle">
+            <span style="font-size: 2rem; color: #fff;">♫</span>
+        </div>
+
+        <h1 class="title-intro">Nuestra Historia</h1>
+
+        <button class="play-btn" onclick="beginJourney()">
+            Entrar
+        </button>
+
+        <div class="headphones-hint">
+            <span>🎧</span> Use audífonos para mejor experiencia
+        </div>
+    </div>
+
+    <iframe id="main-frame" name="content-frame"></iframe>
+
+    <script>
+        function beginJourney() {
+            // 1. Obtener elementos
+            const music = document.getElementById('bg-music');
+            const overlay = document.getElementById('start-overlay');
+            const iframe = document.getElementById('main-frame');
+
+            // 2. Iniciar Música (Fade In de volumen opcional si quisieras, pero play directo funciona mejor en móvil)
+            music.volume = 0.6; 
+            music.play().catch(error => {
+                console.log("Autoplay bloqueado, el usuario debe interactuar");
+            });
+
+            // 3. Animación de salida del Overlay
+            overlay.classList.add('fade-out');
+
+            // 4. Cargar la portada (El código aesthetic que me pasaste antes)
+            // Asegúrate de guardar tu código anterior como "portada.html"
+            setTimeout(() => {
+                iframe.src = "portada.html"; 
+                iframe.style.opacity = "1";
+            }, 500);
+        }
+    </script>
+</body>
+</html>
